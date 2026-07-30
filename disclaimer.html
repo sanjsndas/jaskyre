@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disclaimer · Jaskyre Verdure Pavilion</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- RESET & BASE (consistent) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #faf7f0;
+      color: #2a2a26;
+      font-family: 'Quicksand', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1400px; margin: 0 auto; }
+
+    /* ----- BRAND IDENTITY (Jaskyre) ----- */
+    :root {
+      --verdure: #2f5d3e;
+      --pavilion: #b8a48c;
+      --stone: #eae3d7;
+      --ink: #1e1e1b;
+      --accent-gold: #bfa67a;
+      --shadow-soft: 0 12px 30px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+      --shadow-float: 0 24px 48px -12px rgba(30,30,27,0.08);
+      --radius-card: 2.5rem 0.8rem 2.5rem 0.8rem;
+      --radius-btn: 40px 12px 40px 12px;
+    }
+
+    /* ----- TYPOGRAPHY ----- */
+    h1, h2, h3, h4 {
+      font-family: 'EB Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .serif-italic { font-family: 'EB Garamond', serif; font-style: italic; }
+
+    /* ----- NAVIGATION (identical) ----- */
+    .nav-pavilion {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 1px solid rgba(47,93,62,0.08);
+      position: relative;
+    }
+    .logo-jaskyre {
+      font-size: 1.9rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      background: linear-gradient(145deg, #1e3b28, #3a6b4b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'EB Garamond', serif;
+      position: relative;
+    }
+    .logo-jaskyre::after {
+      content: "⏤";
+      display: block;
+      font-size: 0.9rem;
+      letter-spacing: 0.6rem;
+      color: var(--pavilion);
+      -webkit-text-fill-color: var(--pavilion);
+      margin-top: -0.6rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      list-style: none;
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 2px solid transparent; padding-bottom: 4px; }
+    .nav-links a:hover { border-bottom-color: var(--verdure); color: var(--verdure); }
+    .nav-icon { display: none; }
+
+    /* ----- DISCLAIMER HERO (asymmetric, similar to categories) ----- */
+    .disclaimer-hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2.5rem;
+      margin: 2.5rem 0 3.5rem;
+      align-items: start;
+    }
+    .disclaimer-main {
+      background: var(--stone);
+      padding: 2.8rem 3rem 3rem;
+      border-radius: 4rem 1rem 4rem 1rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .disclaimer-main::before {
+      content: "⚖️";
+      position: absolute;
+      font-size: 7rem;
+      right: 0.5rem;
+      bottom: -0.2rem;
+      opacity: 0.06;
+      color: var(--verdure);
+      transform: rotate(6deg);
+    }
+    .disclaimer-main h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+    }
+    .disclaimer-main .meta {
+      margin: 1.2rem 0 1.8rem;
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: #4f4f47;
+    }
+    .disclaimer-main .excerpt {
+      font-size: 1.1rem;
+      max-width: 80%;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid var(--accent-gold);
+      padding-left: 1.5rem;
+    }
+    .btn-verdure {
+      background: var(--verdure);
+      color: white;
+      padding: 0.9rem 2.6rem;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: inline-block;
+      box-shadow: 0 8px 16px -6px rgba(47,93,62,0.2);
+      transition: 0.2s;
+    }
+    .btn-verdure:hover { background: #1d3f2a; transform: scale(0.96); }
+
+    /* ----- SIDEBAR (disclaimer info) ----- */
+    .disclaimer-sidebar {
+      background: white;
+      padding: 2rem 2.2rem;
+      border-radius: 2rem 0.5rem 2rem 0.5rem;
+      box-shadow: var(--shadow-float);
+      align-self: start;
+      border: 1px solid rgba(184,164,140,0.15);
+    }
+    .disclaimer-sidebar h3 {
+      font-size: 1.8rem;
+      border-bottom: 2px dashed var(--pavilion);
+      padding-bottom: 0.5rem;
+    }
+    .disclaimer-sidebar ul { list-style: none; margin-top: 1.5rem; }
+    .disclaimer-sidebar li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #efebe6;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .disclaimer-sidebar li i { color: var(--accent-gold); width: 1.4rem; }
+
+    /* ----- DISCLAIMER CONTENT (main) ----- */
+    .disclaimer-content {
+      background: white;
+      border-radius: 2.5rem 0.8rem 2.5rem 0.8rem;
+      padding: 2.8rem 3rem;
+      box-shadow: var(--shadow-float);
+      margin: 2rem 0 3.5rem;
+      border: 1px solid #f0ebe2;
+    }
+    .disclaimer-content h2 {
+      font-size: 2.2rem;
+      margin-top: 1.8rem;
+      margin-bottom: 0.8rem;
+      color: var(--verdure);
+    }
+    .disclaimer-content h2:first-of-type { margin-top: 0; }
+    .disclaimer-content p {
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+    .disclaimer-content ul {
+      margin: 1rem 0 1.8rem 1.5rem;
+      list-style: square;
+      color: var(--verdure);
+    }
+    .disclaimer-content ul li {
+      margin-bottom: 0.5rem;
+      color: #2a2a26;
+    }
+    .disclaimer-content .highlight-box {
+      background: var(--stone);
+      padding: 1.2rem 1.8rem;
+      border-radius: 1.5rem 0.5rem 1.5rem 0.5rem;
+      margin: 1.5rem 0;
+      border-left: 6px solid var(--accent-gold);
+    }
+    .disclaimer-content .highlight-box i {
+      color: var(--accent-gold);
+      margin-right: 0.6rem;
+    }
+
+    /* ----- FOOTER (same) ----- */
+    .footer-pavilion {
+      margin-top: 4rem;
+      padding: 3rem 0 2rem;
+      border-top: 3px double var(--pavilion);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .footer-pavilion h4 { font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .footer-pavilion a { display: block; margin: 0.3rem 0; font-size: 0.9rem; opacity: 0.7; }
+    .footer-pavilion a:hover { opacity: 1; }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 900px) {
+      .disclaimer-hero { grid-template-columns: 1fr; }
+      .disclaimer-main .excerpt { max-width: 100%; }
+      .footer-pavilion { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .nav-icon { display: block; }
+    }
+    @media (max-width: 600px) {
+      .disclaimer-main h1 { font-size: 2.6rem; }
+      .disclaimer-content { padding: 1.8rem; }
+      .footer-pavilion { grid-template-columns: 1fr; }
+    }
+
+    .text-gold { color: var(--accent-gold); }
+    .mt-2 { margin-top: 2rem; }
+    .tag {
+      display: inline-block;
+      background: var(--verdure);
+      color: white;
+      padding: 0.2rem 1rem;
+      border-radius: 30px 6px 30px 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+    }
+    .tag-gold { background: var(--accent-gold); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ======== NAVIGATION (identical) ======== -->
+  <nav class="nav-pavilion">
+    <div class="logo-jaskyre">JaskyreVerdure Pavillion</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html" style="border-bottom: 2px solid var(--verdure); color: var(--verdure);">DISCLAIMER</a></li>
+    </ul>
+    <div class="nav-icon"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <!-- ======== DISCLAIMER HERO + SIDEBAR ======== -->
+  <div class="disclaimer-hero">
+    <div class="disclaimer-main">
+      <h1>Disclaimer &amp; <span class="serif-italic">clarity</span></h1>
+      <div class="meta">
+        <span><i class="fas fa-scale-balanced"></i> legal notice</span>
+        <span><i class="fas fa-pen-fancy"></i> last revised: 2026</span>
+        <span><i class="fas fa-leaf"></i> good faith</span>
+      </div>
+      <p class="excerpt">The information provided on Jaskyre Verdure Pavilion is for general educational and inspirational purposes only. We encourage you to use your own judgment and consult local experts when applying ecological practices.</p>
+      <a href="#full-disclaimer" class="btn-verdure"> <i class="fas fa-gavel" style="margin-right: 0.6rem;"></i> read full disclaimer</a>
+    </div>
+    <div class="disclaimer-sidebar">
+      <h3>⚖️ <span class="serif-italic">quick links</span></h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Accuracy &amp; reliability</li>
+        <li><i class="fas fa-user-shield"></i> Professional advice</li>
+        <li><i class="fas fa-link"></i> External content</li>
+        <li><i class="fas fa-edit"></i> Updates &amp; changes</li>
+        <li><i class="fas fa-envelope"></i> Contact for concerns</li>
+      </ul>
+      <div style="margin-top: 1.5rem; background: var(--stone); padding: 1rem; border-radius: 1rem 0.3rem 1rem 0.3rem;">
+        <span style="font-weight: 600;">📌 in brief</span>
+        <p style="font-size: 0.9rem; margin-top: 0.3rem;">All content is provided “as is” and should not replace professional consultation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== FULL DISCLAIMER CONTENT (main) ======== -->
+  <div class="disclaimer-content" id="full-disclaimer">
+    <h2>1. General Information</h2>
+    <p>Jaskyre Verdure Pavilion (the “Site”) is an online platform dedicated to ecological gardening, regenerative agriculture, and land stewardship. The content published here reflects the personal perspectives, research, and experiences of the authors and contributors. While we strive for accuracy and currency, the field of ecology is dynamic, and practices may vary by region.</p>
+
+    <div class="highlight-box">
+      <i class="fas fa-seedling"></i> <strong>Educational purpose:</strong> All materials are shared for informational and educational use. They are not intended as a substitute for professional advice, site-specific assessment, or formal training.
+    </div>
+
+    <h2>2. No Professional-Client Relationship</h2>
+    <p>Your use of the Site does not create a consultant-client, adviser–client, or any other professional relationship between you and Jaskyre Verdure Pavilion, its authors, or affiliates. Always consult with qualified experts—such as agronomists, ecologists, or legal advisors—before implementing any techniques or practices discussed on this Site.</p>
+
+    <h2>3. Accuracy &amp; Completeness</h2>
+    <p>We make every effort to ensure that the information presented is accurate and up-to-date. However, we do not guarantee the completeness, reliability, or suitability of any content. Ecological systems are complex, and outcomes may vary based on climate, soil, and local conditions. You are responsible for verifying any information before acting upon it.</p>
+    <ul>
+      <li><strong>Regional variation:</strong> What works in one bioregion may not be applicable elsewhere.</li>
+      <li><strong>Seasonal factors:</strong> Timing and techniques may need adjustment.</li>
+      <li><strong>Ongoing research:</strong> New findings may supersede older content.</li>
+    </ul>
+
+    <h2>4. External Links &amp; Third-Party Content</h2>
+    <p>For your convenience, we may link to external websites, resources, or tools. These links are provided for informational purposes and do not constitute an endorsement. We have no control over the content, availability, or practices of third-party sites, and we assume no responsibility for them.</p>
+
+    <h2>5. Health &amp; Safety</h2>
+    <p>Some topics may involve plants, fungi, or practices that carry potential risks. Always exercise caution, positively identify species, and follow safety guidelines. The Site does not provide medical or nutritional advice. Consult a qualified professional for health-related matters.</p>
+
+    <div class="highlight-box">
+      <i class="fas fa-hand-holding-heart"></i> <strong>Good faith use:</strong> We encourage you to use the Site’s content in a spirit of experimentation, learning, and respect for natural systems. Test ideas on a small scale first.
+    </div>
+
+    <h2>6. Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, Jaskyre Verdure Pavilion and its contributors shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of the Site or reliance on its content. This includes any loss of data, income, or opportunity, even if we have been advised of the possibility.</p>
+
+    <h2>7. Changes to This Disclaimer</h2>
+    <p>We reserve the right to update or revise this disclaimer at any time. Changes will be posted on this page with an updated revision date. Your continued use of the Site constitutes acceptance of the current version.</p>
+    <p style="margin-top: 0.5rem; font-style: italic; color: var(--pavilion);">Last reviewed: July 2026</p>
+
+    <h2>8. Contact Us</h2>
+    <p>If you have any questions, concerns, or feedback regarding this disclaimer, please reach out to us through the <a href="contact.html" style="color: var(--verdure); font-weight: 600; border-bottom: 1px dotted var(--verdure);">contact page</a> or via our social channels. We value transparency and open dialogue.</p>
+  </div>
+
+  <!-- ======== INFOGRAPHIC (quick stats) ======== -->
+  <div class="infographic-box" style="background: #eae3d7; padding: 2rem; border-radius: 2rem 0.8rem 2rem 0.8rem; margin: 2.5rem 0; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+    <span class="stat" style="background: white; padding: 1.2rem 1.8rem; border-radius: 100px 20px 100px 20px; font-weight: 600; color: var(--verdure);"><i class="fas fa-seedling"></i> 15+ food forests</span>
+    <span class="stat" style="background: white; padding: 1.2rem 1.8rem; border-radius: 100px 20px 100px 20px; font-weight: 600; color: var(--verdure);"><i class="fas fa-book"></i> 60+ workshops</span>
+    <span class="stat" style="background: white; padding: 1.2rem 1.8rem; border-radius: 100px 20px 100px 20px; font-weight: 600; color: var(--verdure);"><i class="fas fa-dna"></i> 200+ varieties trialed</span>
+    <span class="stat" style="background: white; padding: 1.2rem 1.8rem; border-radius: 100px 20px 100px 20px; font-weight: 600; color: var(--verdure);"><i class="fas fa-users"></i> 4,000+ community members</span>
+  </div>
+
+  <!-- ======== FOOTER (same as homepage) ======== -->
+  <footer class="footer-pavilion">
+    <div>
+      <div class="logo-jaskyre" style="font-size: 2rem; -webkit-text-fill-color: var(--verdure);">Jaskyre</div>
+      <p style="max-width: 30ch; margin-top: 0.2rem; opacity: 0.7;">Verdure Pavilion · an authority on ecological gardening, soil wisdom, and edible landscapes.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.8rem;">© 2026 · crafted with hand and earth</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#">Journal</a>
+      <a href="#">Categories</a>
+      <a href="#">Archive</a>
+      <a href="#">Authors</a>
+      <a href="#">Resources</a>
+    </div>
+    <div>
+      <h4>Policies</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Editorial</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="#"><i class="fab fa-instagram"></i> · insta</a>
+      <a href="#"><i class="fab fa-x-twitter"></i> · x</a>
+      <a href="#"><i class="fab fa-bluesky"></i> · bluesky</a>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

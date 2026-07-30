@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaskyre · cookies policy</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- RESET & BASE (mirroring home) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #faf7f0;
+      color: #2a2a26;
+      font-family: 'Quicksand', sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1400px; margin: 0 auto; }
+
+    /* ----- BRAND IDENTITY (Jaskyre) ----- */
+    :root {
+      --verdure: #2f5d3e;
+      --pavilion: #b8a48c;
+      --stone: #eae3d7;
+      --ink: #1e1e1b;
+      --accent-gold: #bfa67a;
+      --shadow-soft: 0 12px 30px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+      --shadow-float: 0 24px 48px -12px rgba(30,30,27,0.08);
+      --radius-card: 2.5rem 0.8rem 2.5rem 0.8rem;
+      --radius-btn: 40px 12px 40px 12px;
+    }
+
+    /* ----- TYPOGRAPHY ----- */
+    h1, h2, h3, h4 {
+      font-family: 'EB Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .serif-italic { font-family: 'EB Garamond', serif; font-style: italic; }
+
+    /* ----- UNIQUE NAVIGATION (asymmetric, same as home) ----- */
+    .nav-pavilion {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 1px solid rgba(47,93,62,0.08);
+      position: relative;
+    }
+    .logo-jaskyre {
+      font-size: 1.9rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      background: linear-gradient(145deg, #1e3b28, #3a6b4b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'EB Garamond', serif;
+      position: relative;
+    }
+    .logo-jaskyre::after {
+      content: "⏤";
+      display: block;
+      font-size: 0.9rem;
+      letter-spacing: 0.6rem;
+      color: var(--pavilion);
+      -webkit-text-fill-color: var(--pavilion);
+      margin-top: -0.6rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 2px solid transparent; padding-bottom: 4px; }
+    .nav-links a:hover { border-bottom-color: var(--verdure); color: var(--verdure); }
+    .nav-icon { display: none; }
+
+    /* ----- PAGE HEADER (cookies) ----- */
+    .page-header {
+      margin: 2.5rem 0 1.5rem;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+    }
+    .page-header h1 {
+      font-size: 3.2rem;
+      letter-spacing: -0.02em;
+    }
+    .page-header .subhead {
+      font-size: 1.2rem;
+      color: #4f4f47;
+      border-left: 3px solid var(--accent-gold);
+      padding-left: 1.5rem;
+    }
+
+    /* ----- COOKIES CONTENT (grounded, editorial) ----- */
+    .privacy-card {
+      background: white;
+      padding: 2.8rem 3rem;
+      border-radius: 3rem 0.8rem 3rem 0.8rem;
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(184,164,140,0.15);
+      margin: 2rem 0 4rem;
+    }
+    .privacy-card h2 {
+      font-size: 2rem;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--pavilion);
+      padding-bottom: 0.4rem;
+    }
+    .privacy-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .privacy-card p {
+      margin: 1rem 0;
+    }
+    .privacy-card ul {
+      margin: 0.8rem 0 1.5rem 2rem;
+    }
+    .privacy-card ul li {
+      list-style-type: '— ';
+      padding-left: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .privacy-card .highlight-box {
+      background: var(--stone);
+      padding: 1.2rem 2rem;
+      border-radius: 2rem 0.3rem 2rem 0.3rem;
+      margin: 1.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .privacy-card .highlight-box i {
+      color: var(--verdure);
+      font-size: 1.8rem;
+    }
+    .privacy-card .btn-verdure {
+      background: var(--verdure);
+      color: white;
+      padding: 0.7rem 2.4rem;
+      border: none;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 16px -6px rgba(47,93,62,0.2);
+      transition: 0.2s;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    .privacy-card .btn-verdure:hover { background: #1d3f2a; transform: scale(0.96); }
+
+    /* cookie preference table */
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .cookie-table th {
+      background: var(--stone);
+      text-align: left;
+      padding: 0.7rem 1rem;
+      font-weight: 600;
+      border-bottom: 2px solid var(--pavilion);
+    }
+    .cookie-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid rgba(184,164,140,0.2);
+    }
+    .cookie-table tr:last-child td { border-bottom: none; }
+    .badge-cookie {
+      background: var(--verdure);
+      color: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px 6px 30px 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: inline-block;
+    }
+
+    /* ----- FOOTER (same as home) ----- */
+    .footer-pavilion {
+      margin-top: 4rem;
+      padding: 3rem 0 2rem;
+      border-top: 3px double var(--pavilion);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .footer-pavilion h4 { font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .footer-pavilion a { display: block; margin: 0.3rem 0; font-size: 0.9rem; opacity: 0.7; }
+    .footer-pavilion a:hover { opacity: 1; }
+
+    /* ----- RESPONSIVE (align with home) ----- */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-icon { display: block; }
+      .footer-pavilion { grid-template-columns: 1fr 1fr; }
+      .page-header h1 { font-size: 2.6rem; }
+    }
+    @media (max-width: 600px) {
+      .footer-pavilion { grid-template-columns: 1fr; }
+      .privacy-card { padding: 1.8rem; }
+      .page-header .subhead { border-left: none; padding-left: 0; }
+      .privacy-card .highlight-box { flex-direction: column; align-items: flex-start; }
+      .cookie-table { font-size: 0.85rem; }
+      .cookie-table th, .cookie-table td { padding: 0.5rem 0.6rem; }
+    }
+
+    /* utilities */
+    .mt-2 { margin-top: 2rem; }
+    .text-gold { color: var(--accent-gold); }
+    .text-verdure { color: var(--verdure); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ======== NAVIGATION (exactly as home) ======== -->
+  <nav class="nav-pavilion">
+    <div class="logo-jaskyre">JaskyreVerdure Pavillion</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+    <div class="nav-icon"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <!-- ======== PAGE HEADER ======== -->
+  <div class="page-header">
+    <h1><span class="serif-italic">crumb &</span> cookie</h1>
+    <span class="subhead"><i class="fas fa-cookie-bite" style="margin-right: 0.6rem;"></i>how we use digital crumbs</span>
+  </div>
+
+  <!-- ======== COOKIES POLICY CONTENT ======== -->
+  <div class="privacy-card">
+
+    <div class="highlight-box">
+      <i class="fas fa-seedling"></i>
+      <span><strong>Our approach:</strong> we use cookies to make your visit smoother, just as a gentle path through the garden. You are always in control of your preferences.</span>
+    </div>
+
+    <h2>1. What are cookies?</h2>
+    <p>Cookies are small text files placed on your device when you visit a website. They help us remember your preferences, understand how you interact with our content, and improve your experience. Think of them as footprints that help us tend the garden better.</p>
+
+    <h2>2. How we use cookies</h2>
+    <p>At Jaskyre Verdure Pavilion, we use cookies for the following purposes:</p>
+    <ul>
+      <li><strong>Essential:</strong> to keep the site secure and functional (e.g., remembering your cookie preferences).</li>
+      <li><strong>Analytics:</strong> to gather anonymous data about which pages are visited and how, so we can cultivate better content.</li>
+      <li><strong>Preferences:</strong> to remember your settings, such as language or region.</li>
+    </ul>
+    <p>We do not use cookies for targeted advertising or any form of cross-site tracking.</p>
+
+    <h2>3. Cookies we use</h2>
+    <p>Below is a list of the main cookies you may encounter on our site.</p>
+
+    <table class="cookie-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Purpose</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-cookie">essential</span> jaskyre_session</td>
+          <td>Maintains your session and remembers cookie consent</td>
+          <td>session</td>
+        </tr>
+        <tr>
+          <td><span class="badge-cookie">analytics</span> _ga (Google Analytics)</td>
+          <td>Distinguishes unique visitors and tracks page views</td>
+          <td>2 years</td>
+        </tr>
+        <tr>
+          <td><span class="badge-cookie">preference</span> jaskyre_theme</td>
+          <td>Remembers your preferred display mode (light/dark)</td>
+          <td>1 year</td>
+        </tr>
+        <tr>
+          <td><span class="badge-cookie">essential</span> jaskyre_cookie_consent</td>
+          <td>Stores your cookie consent choices</td>
+          <td>6 months</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Your control</h2>
+    <p>You can manage or disable cookies at any time through your browser settings. However, please note that disabling essential cookies may affect the functionality of our site. You can also update your preferences directly via our <a href="#" style="border-bottom: 1px dotted var(--verdure);">cookie settings</a> (available in the footer).</p>
+
+    <div style="background: #f4efe7; padding: 1.2rem 1.8rem; border-radius: 2rem 0.3rem 2rem 0.3rem; margin: 2rem 0 0.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+      <span><i class="fas fa-calendar-alt text-gold"></i> Last updated: 15 May 2026</span>
+      <span><i class="fas fa-pen-fancy"></i> reviewed with each season</span>
+      <a href="contact.html" class="btn-verdure" style="padding: 0.5rem 1.8rem; font-size: 0.85rem;"><i class="fas fa-envelope"></i> Ask a question</a>
+    </div>
+
+    <p style="margin-top: 1.8rem; font-size: 0.9rem; opacity: 0.7;">
+      <i class="fas fa-tree text-gold"></i> The Jaskyre Verdure Pavilion is a sanctuary for both plants and people. Your trust is essential to our work.
+    </p>
+
+  </div>
+
+  <!-- ======== FOOTER (asymmetric, same as home) ======== -->
+  <footer class="footer-pavilion">
+    <div>
+      <div class="logo-jaskyre" style="font-size: 2rem; -webkit-text-fill-color: var(--verdure);">Jaskyre</div>
+      <p style="max-width: 30ch; margin-top: 0.2rem; opacity: 0.7;">Verdure Pavilion · an authority on ecological gardening, soil wisdom, and edible landscapes.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.8rem;">© 2026 · crafted with hand and earth</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#">Journal</a>
+      <a href="#">Categories</a>
+      <a href="#">Archive</a>
+      <a href="#">Authors</a>
+      <a href="#">Resources</a>
+    </div>
+    <div>
+      <h4>Policies</h4>
+      <a href="privacy.html">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Editorial</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="#"><i class="fab fa-instagram"></i> · insta</a>
+      <a href="#"><i class="fab fa-x-twitter"></i> · x</a>
+      <a href="#"><i class="fab fa-bluesky"></i> · bluesky</a>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

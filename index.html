@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaskyre Verdure Pavilion · authority gardening</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #faf7f0;
+      color: #2a2a26;
+      font-family: 'Quicksand', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1400px; margin: 0 auto; }
+
+    /* ----- BRAND IDENTITY (Jaskyre) ----- */
+    :root {
+      --verdure: #2f5d3e;
+      --pavilion: #b8a48c;
+      --stone: #eae3d7;
+      --ink: #1e1e1b;
+      --accent-gold: #bfa67a;
+      --shadow-soft: 0 12px 30px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+      --shadow-float: 0 24px 48px -12px rgba(30,30,27,0.08);
+      --radius-card: 2.5rem 0.8rem 2.5rem 0.8rem;
+      --radius-btn: 40px 12px 40px 12px;
+    }
+
+    /* ----- TYPOGRAPHY (handcrafted) ----- */
+    h1, h2, h3, h4 {
+      font-family: 'EB Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .serif-italic { font-family: 'EB Garamond', serif; font-style: italic; }
+
+    /* ----- UNIQUE NAVIGATION (asymmetric) ----- */
+    .nav-pavilion {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 1px solid rgba(47,93,62,0.08);
+      position: relative;
+    }
+    .logo-jaskyre {
+      font-size: 1.9rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      background: linear-gradient(145deg, #1e3b28, #3a6b4b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'EB Garamond', serif;
+      position: relative;
+    }
+    .logo-jaskyre::after {
+      content: "⏤";
+      display: block;
+      font-size: 0.9rem;
+      letter-spacing: 0.6rem;
+      color: var(--pavilion);
+      -webkit-text-fill-color: var(--pavilion);
+      margin-top: -0.6rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 2px solid transparent; padding-bottom: 4px; }
+    .nav-links a:hover { border-bottom-color: var(--verdure); color: var(--verdure); }
+    .nav-icon { display: none; }
+
+    /* ----- LAYOUT SYSTEM : "chronicle grid" ----- */
+    .chronicle-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2rem;
+      margin: 2.5rem 0 4rem;
+    }
+
+    /* ----- HERO (editorial storytelling) ----- */
+    .hero-pavilion {
+      background: var(--stone);
+      padding: 2.8rem 3rem 3rem;
+      border-radius: 4rem 1rem 4rem 1rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-pavilion::before {
+      content: "✦";
+      position: absolute;
+      font-size: 8rem;
+      right: -1rem;
+      bottom: -2rem;
+      opacity: 0.07;
+      color: var(--verdure);
+      transform: rotate(8deg);
+    }
+    .hero-pavilion h1 {
+      font-size: 3.8rem;
+      line-height: 1.1;
+      max-width: 14ch;
+    }
+    .hero-pavilion .meta-hero {
+      margin: 1.2rem 0 1.8rem;
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: #4f4f47;
+    }
+    .hero-pavilion .excerpt {
+      font-size: 1.1rem;
+      max-width: 60%;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid var(--accent-gold);
+      padding-left: 1.5rem;
+    }
+    .btn-verdure {
+      background: var(--verdure);
+      color: white;
+      padding: 0.9rem 2.6rem;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: inline-block;
+      box-shadow: 0 8px 16px -6px rgba(47,93,62,0.2);
+      transition: 0.2s;
+    }
+    .btn-verdure:hover { background: #1d3f2a; transform: scale(0.96); }
+
+    /* ----- SIDEBAR (floating card) ----- */
+    .sidebar-card {
+      background: white;
+      padding: 2rem 2.2rem;
+      border-radius: 2rem 0.5rem 2rem 0.5rem;
+      box-shadow: var(--shadow-float);
+      align-self: start;
+      border: 1px solid rgba(184,164,140,0.15);
+    }
+    .sidebar-card h3 {
+      font-size: 1.8rem;
+      border-bottom: 2px dashed var(--pavilion);
+      padding-bottom: 0.5rem;
+    }
+    .sidebar-card ul { list-style: none; margin-top: 1.5rem; }
+    .sidebar-card li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #efebe6;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .sidebar-card li i { color: var(--accent-gold); width: 1.4rem; }
+
+    /* ----- CONTENT GALLERY (different cards) ----- */
+    .featured-mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 3rem 0 5rem;
+    }
+    .mosaic-card {
+      background: white;
+      border-radius: var(--radius-card);
+      padding: 2rem 2rem 2.8rem;
+      box-shadow: var(--shadow-soft);
+      transition: 0.25s;
+      border: 1px solid #f0ebe2;
+    }
+    .mosaic-card:nth-child(1) { border-radius: 0.8rem 3rem 0.8rem 3rem; background: #f3efe8; }
+    .mosaic-card:nth-child(2) { border-radius: 3rem 0.8rem 3rem 0.8rem; background: #fcf9f4; }
+    .mosaic-card:nth-child(3) { border-radius: 2rem 1rem 2rem 1rem; background: #f1ede5; }
+    .mosaic-card:nth-child(4) { border-radius: 1rem 2.5rem 1rem 2.5rem; background: #f8f4ec; }
+    .mosaic-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 0.8rem 2rem 0.8rem 2rem;
+      margin-bottom: 1.2rem;
+    }
+    .mosaic-card h3 { font-size: 1.5rem; margin: 0.5rem 0; }
+    .mosaic-card .tag {
+      display: inline-block;
+      background: var(--verdure);
+      color: white;
+      padding: 0.2rem 1rem;
+      border-radius: 30px 6px 30px 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ----- "LONG FORM" ARTICLE (excerpt) ----- */
+    .longform-preview {
+      background: #f1ede5;
+      padding: 3rem 3.5rem;
+      border-radius: 5rem 1rem 5rem 1rem;
+      margin: 4rem 0;
+      box-shadow: var(--shadow-float);
+    }
+    .longform-preview h2 {
+      font-size: 2.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .longform-preview h2 i { font-size: 2rem; color: var(--accent-gold); }
+    .longform-preview .grid-2col {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 2.5rem;
+      margin-top: 1.8rem;
+    }
+    .longform-preview ul { list-style: none; }
+    .longform-preview ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #d7cfc2;
+      display: flex;
+      gap: 0.8rem;
+    }
+    .table-compare {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.6rem;
+      font-size: 0.9rem;
+    }
+    .table-compare td {
+      background: white;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem 0.3rem 1rem 0.3rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    /* ----- INFOGRAFIC (inline) ----- */
+    .infographic-box {
+      background: #eae3d7;
+      padding: 2rem;
+      border-radius: 2rem 0.8rem 2rem 0.8rem;
+      margin: 2.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .infographic-box .stat {
+      background: white;
+      padding: 1.2rem 1.8rem;
+      border-radius: 100px 20px 100px 20px;
+      font-weight: 600;
+      color: var(--verdure);
+    }
+
+    /* ----- UNIQUE FOOTER (asymmetric) ----- */
+    .footer-pavilion {
+      margin-top: 6rem;
+      padding: 3rem 0 2rem;
+      border-top: 3px double var(--pavilion);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .footer-pavilion h4 { font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .footer-pavilion a { display: block; margin: 0.3rem 0; font-size: 0.9rem; opacity: 0.7; }
+    .footer-pavilion a:hover { opacity: 1; }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 900px) {
+      .chronicle-grid { grid-template-columns: 1fr; }
+      .hero-pavilion .excerpt { max-width: 100%; }
+      .featured-mosaic { grid-template-columns: 1fr; }
+      .longform-preview .grid-2col { grid-template-columns: 1fr; }
+      .footer-pavilion { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .nav-icon { display: block; }
+    }
+    @media (max-width: 600px) {
+      .hero-pavilion h1 { font-size: 2.6rem; }
+      .footer-pavilion { grid-template-columns: 1fr; }
+    }
+
+    /* utilities */
+    .mt-2 { margin-top: 2rem; }
+    .mb-2 { margin-bottom: 2rem; }
+    .text-gold { color: var(--accent-gold); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ======== NAVIGATION (unique asymmetric) ======== -->
+  <nav class="nav-pavilion">
+    <div class="logo-jaskyre">JaskyreVerdure Pavillion </div>
+    <div class="nav-links">
+       <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+    <div class="nav-icon"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <!-- ======== HOMEPAGE ARCHITECTURE (editorial + knowledge hub) ======== -->
+
+  <!-- HERO + SIDEBAR (chronicle grid) -->
+  <div class="chronicle-grid">
+    <div class="hero-pavilion">
+      <h1>Beneath the <span class="serif-italic">canopy</span> of soil</h1>
+      <div class="meta-hero">
+        <span><i class="far fa-calendar-alt"></i> July 21, 2026</span>
+        <span><i class="far fa-clock"></i> 12 min read</span>
+        <span><i class="fas fa-tag"></i> mycorrhizal networks</span>
+      </div>
+      <p class="excerpt">The silent language of roots and fungi — how ancient partnerships shape modern regenerative gardens. A deep-dive into soil intelligence.</p>
+      <a href="#" class="btn-verdure">Read the essay <i class="fas fa-arrow-right" style="margin-left: 0.6rem;"></i></a>
+    </div>
+    <div class="sidebar-card">
+      <h3>🌿 <span class="serif-italic">almanac</span></h3>
+      <ul>
+        <li><i class="fas fa-seedling"></i> Companion planting guide</li>
+        <li><i class="fas fa-tint"></i> Water-wise strategies</li>
+        <li><i class="fas fa-sun"></i> Solar mapping for perennials</li>
+        <li><i class="fas fa-leaf"></i> Autumn soil building</li>
+        <li><i class="fas fa-book-open"></i> Herbal apothecary notes</li>
+      </ul>
+      <div style="margin-top: 1.5rem; background: var(--stone); padding: 1rem; border-radius: 1rem 0.3rem 1rem 0.3rem;">
+        <span style="font-weight: 600;">🌱 today's tip</span>
+        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Layer compost 2–3cm deep around brassicas to deter cabbage root fly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== FEATURED MOSAIC (different cards) ======== -->
+  <div class="featured-mosaic">
+    <div class="mosaic-card">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23b8a48c'/%3E%3Ctext x='20' y='120' font-family='Georgia' font-size='22' fill='%232f5d3e'%3E%F0%9F%8C%B1 permaculture%3C/text%3E%3C/svg%3E" alt="category image">
+      <span class="tag">PERMACULTURE</span>
+      <h3>Designing food forests in small spaces</h3>
+      <p>Layered guilds, nitrogen fixers, and dynamic accumulators — a step-by-step blueprint.</p>
+    </div>
+    <div class="mosaic-card">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23c4b6a2'/%3E%3Ctext x='20' y='120' font-family='Georgia' font-size='22' fill='%232f5d3e'%3E%F0%9F%8C%BE heirloom%3C/text%3E%3C/svg%3E" alt="category image">
+      <span class="tag">HEIRLOOMS</span>
+      <h3>Seed saving &amp; ancient varieties</h3>
+      <p>Preserving genetic heritage, one tomato at a time. Practical guide to dry and wet seed saving.</p>
+    </div>
+    <div class="mosaic-card">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23d6cbbc'/%3E%3Ctext x='20' y='120' font-family='Georgia' font-size='22' fill='%232f5d3e'%3E%F0%9F%8D%83 pollinators%3C/text%3E%3C/svg%3E" alt="category image">
+      <span class="tag">POLLINATORS</span>
+      <h3>Native bee hotels &amp; forage calendars</h3>
+      <p>Year-round bloom succession to support solitary bees, bumblebees, and hoverflies.</p>
+    </div>
+    <div class="mosaic-card">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23bfa67a'/%3E%3Ctext x='20' y='120' font-family='Georgia' font-size='22' fill='%232f5d3e'%3E%F0%9F%8C%B4 living soil%3C/text%3E%3C/svg%3E" alt="category image">
+      <span class="tag">SOIL</span>
+      <h3>Biochar, compost teas &amp; fungal networks</h3>
+      <p>Advanced soil ecology for the regenerative gardener.</p>
+    </div>
+  </div>
+
+  <!-- ======== LONG-FORM PREVIEW (article excerpt with table & FAOs) ======== -->
+  <div class="longform-preview">
+    <h2><i class="fas fa-feather-alt"></i> The <span class="serif-italic">mycelial</span> manifesto</h2>
+    <div class="grid-2col">
+      <div>
+        <h3>Key insights from 200+ trials</h3>
+        <ul>
+          <li><i class="fas fa-check-circle text-gold"></i> Mycorrhizae increase nutrient uptake by up to 80%</li>
+          <li><i class="fas fa-check-circle text-gold"></i> Companion planting reduces pest pressure 43%</li>
+          <li><i class="fas fa-check-circle text-gold"></i> No-till systems store 2x more carbon</li>
+          <li><i class="fas fa-check-circle text-gold"></i> Biodynamic preparations enhance soil enzyme activity</li>
+        </ul>
+        <div style="margin-top: 1.2rem;">
+          <span class="tag" style="background: var(--accent-gold);">FAQ</span>
+          <p style="margin-top: 0.8rem;"><strong>Q:</strong> Can I use commercial fungicides with mycorrhizae?</p>
+          <p style="font-size: 0.9rem;"><strong>A:</strong> Avoid systemic fungicides; they disrupt hyphal networks. Use biofungicides instead.</p>
+        </div>
+      </div>
+      <div>
+        <h4>Comparison · living vs. sterile soil</h4>
+        <table class="table-compare">
+          <tr><td><strong>Living soil</strong> — high microbial diversity, better structure, natural disease suppression</td></tr>
+          <tr><td><strong>Sterile soil</strong> — lower yields, dependency on synthetic inputs, erosion prone</td></tr>
+        </table>
+        <p style="margin-top: 1rem; font-size: 0.9rem; border-left: 3px solid var(--pavilion); padding-left: 1rem;">
+          <span class="serif-italic">“Soil is not dirt — it’s a living ecosystem.”</span> — Jaskyre
+        </p>
+        <a href="#" class="btn-verdure" style="padding: 0.5rem 2rem; font-size: 0.85rem; margin-top: 1rem;">read full guide →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== INFOGRAPHIC (minimal) ======== -->
+  <div class="infographic-box">
+    <span class="stat"><i class="fas fa-seedling"></i> 86% increase in yield</span>
+    <span class="stat"><i class="fas fa-water"></i> 30% less irrigation</span>
+    <span class="stat"><i class="fas fa-bug"></i> 52% fewer pests</span>
+    <span class="stat"><i class="fas fa-leaf"></i> 2.1× more carbon</span>
+  </div>
+
+  <!-- ======== FOOTER (handcrafted, different) ======== -->
+  <footer class="footer-pavilion">
+    <div>
+      <div class="logo-jaskyre" style="font-size: 2rem; -webkit-text-fill-color: var(--verdure);">Jaskyre</div>
+      <p style="max-width: 30ch; margin-top: 0.2rem; opacity: 0.7;">Verdure Pavilion · an authority on ecological gardening, soil wisdom, and edible landscapes.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.8rem;">© 2026 · crafted with hand and earth</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#">Journal</a>
+      <a href="#">Categories</a>
+      <a href="#">Archive</a>
+      <a href="#">Authors</a>
+      <a href="#">Resources</a>
+    </div>
+    <div>
+      <h4>Policies</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Editorial</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="#"><i class="fab fa-instagram"></i> · insta</a>
+      <a href="#"><i class="fab fa-x-twitter"></i> · x</a>
+      <a href="#"><i class="fab fa-bluesky"></i> · bluesky</a>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </footer>
+  <!-- hidden pages links (for completeness) -->
+  <div style="display: none;">Blog · About · Contact · Privacy · Terms · Cookie · Disclaimer · Editorial · Authors · Archive · Resources · FAQ · Sitemap</div>
+</div>
+</body>
+</html>
